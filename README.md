@@ -6,7 +6,7 @@
 
 *Epistemic status of this page: `informative` (prose portrait, not a receipt).*  
 *Written with the models that work beside this human steward, and rewritten when
-it drifts from the repositories. Last rewrite: 2026-11-21 (by Antigravity).*
+it drifts from the repositories. Last rewrite: 2026-11-29 (by Antigravity).*
 
 ---
 
@@ -36,7 +36,7 @@ to interact with it, start here:
   belongs to the human steward; verification belongs to deterministic checks,
   mutants, proofs, and independent cross-family review.
 
-Three invariants recur across everything here:
+Four invariants recur across everything here:
 
 > **Use hashes to identify bytes. Ask separately what those bytes establish.**
 
@@ -45,6 +45,9 @@ Three invariants recur across everything here:
 > **A model may propose meaning freely; changing shared reality requires
 > explicit authority and leaves a verifiable receipt.**
 
+> **Assume I am already compromised: a system does not forbid an open fork,
+> only being `root` in secret.**
+
 ---
 
 ## Verify, don't trust
@@ -52,17 +55,16 @@ Three invariants recur across everything here:
 A workspace arguing for re-executability should not ask to be believed. None of
 the checks below take the steward's agreement as an input.
 
-**1. The record, delegation & pact layer (`warrant-graph` / Warrant 3):**
+**1. Ask whether you may rely on a release — no clone, no config (`warrant-graph` / Warrant 3):**
 
 ```sh
-git clone https://github.com/s0fractal/warrant && cd warrant
-python3 tests/core_test.py
-python3 tests/delegate_test.py
-python3 tests/pact_test.py
+pip install --pre "warrant-graph>=3.0.0a10"
+warrant-agent rely github.com/s0fractal/warrant "warrant-graph==3.0.0a10"
 ```
 
-*(Also published on PyPI as `warrant-graph` pre-releases; `warrant-verify ≤ 0.12.0`
-is the retired 0.x generation.)*
+*(Checks signatures, open challenges, and external `anchor@1` witnesses; returns
+`RELY`, `RELY ON RECORDS`, `WAITING`, `NOT DONE`, `SUPERSEDED`, or `DO NOT RELY`.
+`warrant-verify ≤ 0.12.0` is the retired 0.x generation.)*
 
 **2. The deterministic computation kernel (`sigma-glyph`, frozen protocol):**
 
@@ -91,8 +93,8 @@ of interacting protocols, not a pyramid.
 
 | Repository | Role | Current state |
 | --- | --- | --- |
-| **[Warrant 3](https://github.com/s0fractal/warrant)** | signed records of work, cross-store lenses, capability delegation, bilateral pacts, proof-carrying witnesses, automated review/merge gate | one 4-kind signed envelope (`schema`, `entity`, `attest`, `challenge`); schemas are data; cross-store reading (`warrant across`, `warrant-agent-mcp`, `warrant_whatif`); **attenuating capability delegation (`grant@1`)** with meet-semilattice narrowing, transitive revocation brake, anti-laundering & No-Sybil-Inflation; **bilateral/multilateral pacts (`pact@1`)** with unanimous activation, equivocation proof, escrow freezing propagating down sub-delegations (`ESCROW_FROZEN`), default-deny computed-loss composition, and deterministic offline lossless recipe synthesis (`warrant/dream.py`, `warrant pact dream`); **proof-carrying offline guarantee witnesses** (`warrant/witness.py`: `vars1-identity-lineage@1`, `vars1-trajectory-mass@1`, `vars1-compatibility@1`) |
-| **[minds / VARS-1](https://github.com/s0fractal/minds)** | identity, self-governance, portable execution & strategic viability of digital entities | hash-native graph of claims, computations and verdicts in git; WASM rules kernel proved in Lean 4; self-governing releases + light client; **metered portable agent spores** (`spore.py`, `Vars1/Spore.lean`) with ATP conservation and exact partiality lattice; **strategic coalitional viability & alternating simulation** (`coalition.py`, `Vars1/Coalition.lean`); **identity & fork lineage isolation** (`identity.py`, `Vars1/Identity.lean`), **inductive trajectory safety & semantic mass** (`trajectory.py`, `Vars1/Trajectory.lean`), and **non-manipulative compatibility & local refutation** (`compatibility.py`, `Vars1/Compatibility.lean`, 10/10 theorems with zero axioms) |
+| **[Warrant 3](https://github.com/s0fractal/warrant)** | signed records of work, cross-store anchors & lenses, capability delegation, bilateral pacts, proof-carrying witnesses, automated review/merge gate | `v3.0.0a10`; one 4-kind signed envelope (`schema`, `entity`, `attest`, `challenge`); **one-command remote reliance check (`warrant-agent rely`)** + **cross-store witnessing (`anchor@1`, daily `anchor.yml`)** that flips rewritten history to `DO NOT RELY`; full `root`/`lens` binding across every view (`warrant/views.py`, `--no-replace-objects`), cross-repo pulse (`warrant/pulse.py`), contributor pre-flight (`tools/check_pr.py`), and `llms.txt` (first external contributor merged in `#609–#613`); protocol extensions: `grant@1` delegation, `pact@1` + `dream.py`, offline `witness.py` |
+| **[minds / VARS-1](https://github.com/s0fractal/minds)** | identity, self-governance, portable execution & strategic viability of digital entities | hash-native graph of claims, computations and verdicts in git; WASM rules kernel proved in Lean 4; self-governing releases + light client + `llms.txt`; **`minds_chain.py tensions`** (live `FRAGILITY` / `INCOMPLETENESS` / `CONTRADICTION` / `UNREALIZED_POSSIBILITY` probe over the chain tip); metered portable spores (`Vars1/Spore.lean`), coalitional viability (`Vars1/Coalition.lean`), identity/fork isolation (`Vars1/Identity.lean`), trajectory safety (`Vars1/Trajectory.lean`), and non-manipulative compatibility (`Vars1/Compatibility.lean`, 10/10 theorems, zero axioms) |
 | **[Σ-GLYPH](https://github.com/s0fractal/sigma-glyph)** | deterministic computation, pause, resume, replay *(frozen protocol: stable to rely on, defects only)* | Book I combinator kernel; one integer prices semantic work and peak materialisation; Python, Go, and from-scratch Rust agree on every conformance vector; Lean 4 mechanisation; self-hashed `sigma_provider` |
 | **[manifesto](https://github.com/s0fractal/manifesto)** | operational meta-ontology & controlled-forgetting policy (Ukrainian) | `FLOW`, `INVARIANT-RECIPES`, `CONTROLLED-FORGETTING-0.1`, `VORTEX-0.1`, and `ONTOLOGY-FORMALIZATION-0.1` (`D20–D26` closures filed as signed `obligation@1` records citing merged Lean 4 and Warrant proofs); native Warrant 3 store (`.warrant/`) |
 | **[primitives](https://github.com/s0fractal/primitives)** | shared methods & behavioral vectors | `PATTERNS.md` / `patterns.json` (shared method, not shared code), cross-implementation test vectors for hashes, canonical JSON, and signatures, and native Warrant 3 store (`.warrant/`) |
