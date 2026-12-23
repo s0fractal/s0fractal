@@ -46,3 +46,7 @@
 !cv/
 !cv/**
 
+# Also notes
+!also/
+!also/*.md
+
