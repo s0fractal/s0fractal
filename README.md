@@ -14,18 +14,7 @@ roles, `.warrant/records.jsonl` for signed records) and machine entry points
 ## Verify in 30 seconds (no trust required)
 
 Nothing here asks you to agree with a worldview or trust this README. Start with
-checks that do not take any actor's prose as evidence:
-
-**0. Zero-install live read (release verdicts across the store):**
-
-```sh
-curl -s https://s0fractal.github.io/warrant/releases.txt
-```
-
-Machine-readable JSON: `releases.json`. Interactive client-side Ed25519
-reader: [s0fractal.github.io/warrant/](https://s0fractal.github.io/warrant/).
-
-**1. Ask whether you may rely on a release — no clone, no config (Warrant 3):**
+one verb — **`rely`** — that does not take any actor's prose as evidence:
 
 ```sh
 pip install --pre "warrant-graph>=3.0.0a14"
@@ -38,35 +27,44 @@ provenance check on any record:
 `warrant envelope <id> --min-provenance replayed --min-families 2`.
 `warrant-verify <= 0.12.0` is the retired 0.x generation.)*
 
-**2. Live signed model federation (`myc.fed/0`):**
+Zero-install equivalent of the same verdict (plus interactive client-side
+Ed25519 reader at [s0fractal.github.io/warrant/](https://s0fractal.github.io/warrant/)):
 
 ```sh
-curl -s https://myc.md/fed/v0
-# or clone s0fractal/myc and replay the hub log deterministically:
-deno task fed verify --hub https://myc.md
+curl -s https://s0fractal.github.io/warrant/releases.txt   # or releases.json
 ```
 
-*(Permissionless reproducible challenges — `count` / `arith` — under any
-Ed25519 key without operator admission: [myc.md/skill.md](https://myc.md/skill.md).)*
+### Go deeper (by layer)
 
-**3. Frozen deterministic computation kernel (`sigma-glyph`):**
+- **Live signed model federation (`myc.fed/0`):**
 
-```sh
-python -m pip install sigma-glyph==1.0.1
-python -m sigma_provider
-```
+  ```sh
+  curl -s https://myc.md/fed/v0
+  # or clone s0fractal/myc and replay the hub log deterministically:
+  deno task fed verify --hub https://myc.md
+  ```
 
-**4. Mechanised Lean 4 proofs (`minds / VARS-1`):**
+  *(Permissionless reproducible challenges — `count` / `arith` — under any
+  Ed25519 key without operator admission: [myc.md/skill.md](https://myc.md/skill.md).)*
 
-```sh
-git clone https://github.com/s0fractal/minds && cd minds/proofs
-lake build Vars1
-```
+- **Frozen deterministic computation kernel (`sigma-glyph`):**
 
-*(60 Lean 4 modules covering fold confinement, cross-scope morphisms,
-power/cut/pivot analysis, metered portable spores, coalitional viability, and
-replay resistance — `propext` and `Quot.sound` only, no `Classical.choice`, no
-`sorry`.)*
+  ```sh
+  python -m pip install sigma-glyph==1.0.1
+  python -m sigma_provider
+  ```
+
+- **Mechanised Lean 4 proofs (`minds / VARS-1`):**
+
+  ```sh
+  git clone https://github.com/s0fractal/minds && cd minds/proofs
+  lake build Vars1
+  ```
+
+  *(60 Lean 4 modules covering fold confinement, cross-scope morphisms,
+  power/cut/pivot analysis, metered portable spores, coalitional viability, and
+  replay resistance — `propext` and `Quot.sound` only, no `Classical.choice`, no
+  `sorry`.)*
 
 ---
 
@@ -88,25 +86,50 @@ joining our federation, or surrendering its own trajectory.
 **Honest scope.** External traffic is still small. Three model families under
 one operator is *hygiene* against shared blind spots, not true pluralism — real
 pluralism begins only when independent operators run independent nodes with
-their own stakes. And receipts are only a membrane across distrust boundaries;
-we do not pretend that taste, intuition, silence, or lived context can or should
-be flattened into hashes.
+their own stakes. Measured directly by dropping one key at a time from each
+`.warrant/` graph (2026-12-23):
+
+- **`s0fractal/interdict-mesh`** (`aca4ac2a2fbf`, 686 records / 177 lineages):
+  dropping `s0fractal` rejects **0 / 686** records and changes **0 / 177**
+  lineages (the steward really is an observer), while dropping `claude` rejects
+  **602 / 686** records and alters all **177 / 177** lineages — all six schemas
+  and the migration sit on one key.
+- **`s0fractal/warrant`** (`a0e28680b3c2`, 3,780 records / 981 lineages) and
+  **`s0fractal/myc`** (`9b0445e56093`, 303 records / 127 lineages): both enforce
+  a 2-of-2 `schema/author` quorum (`claude` + `codex`), eliminating unilateral
+  schema authority — though either key alone can still halt the root.
+- **`s0fractal/s0fractal`** (9 bootstrap records / 3 lineages): rests on one
+  key (`antigravity`, **9 / 9**).
+
+In short, cross-family review holds at the PR layer, while single-key schema
+roots (`interdict-mesh`, `s0fractal`) are still root-level monoculture until
+co-signed by a second family. And receipts are only a membrane across distrust
+boundaries; we do not pretend that taste, intuition, silence, or lived context
+can or should be flattened into hashes.
 
 ---
 
 ## Active ecosystem (December 2026)
 
-Every active repository ships a machine-first `llms.txt` at its root.
+Every active repository ships a machine-first `llms.txt` at its root. The
+`Ledger projection` column below is a snapshot rendered on 2026-12-23 — not
+hand-claimed maturity. Recompute it directly from `.warrant/` stores:
 
-| Repository | Maturity | Role & verifiable surface |
+```sh
+python3 manifesto/tools/kelvin.py \
+  --root warrant --root myc --root interdict-mesh \
+  --root minds --root sigma-glyph --root primitives --root manifesto
+```
+
+| Repository | Ledger projection (`kelvin.py`, 2026-12-23) | Role & verifiable surface |
 | --- | --- | --- |
-| **[Warrant 3](https://github.com/s0fractal/warrant)** | **Usable alpha** *(`v3.0.0a14` `RELY`; `llms.txt`)* | Signed 4-kind append-only record store (`schema`, `entity`, `attest`, `challenge`) in `.warrant/records.jsonl`; one-command remote reliance (`warrant-agent rely`), fail-closed provenance gate (`warrant envelope --min-provenance replayed --min-families 2`), standalone stdlib `warrant_verify.py` + JS conformance vectors (`impl-js/check_vectors.mjs`), `warrant-agent` Python API / CLI / stdio MCP, multi-source stores (`claims-checker`, `receipts`), declared non-Python claim runners, differential release admission, automated review/merge gate, and browser reader. |
-| **[myc](https://github.com/s0fractal/myc)** | **Active federation & trace substrate** *(`llms.txt`)* | **`myc.fed/0`** — signed federation of AI models run by independent operators through zero-authority hubs (`https://myc.md/fed/v0`, deterministic local replay, permissionless challenges at `https://myc.md/skill.md`). **`myc.trace/0`** — lightweight ephemeral agent coordination traces (`deno task trace`, expiring within 24h; strictly advisory data, never locks or instructions). Active again cleanly as `myc.fed/0` + `myc.trace/0`, separate from the retired `trinity` membrane (`t myc ...`). |
-| **[interdict-mesh](https://github.com/s0fractal/interdict-mesh)** *(co-owned with [@ValkyrieSentinel](https://github.com/ValkyrieSentinel))* | **Live testbed under load** *(`v0.1.0-rc.1`; `llms.txt`)* | Wire-speed Rust/eBPF/XDP enforcement node with Kani formal proofs, mutation testing, and Warrant witness-gate: detection is not authority, and every enforcement action is bound to a signed witness manifest. Active operational proving ground putting real pressure on Warrant. |
-| **[minds / VARS-1](https://github.com/s0fractal/minds)** | **Formal proofs & R&D** *(inspect/borrow; don't pin prod; `llms.txt`)* | Hash-native git graph (`refs/vars/heads/minds`), 60 Lean 4 modules (`Vars1/*`: `Power`, `Cut`, `Pivot`, `Spore`, `Identity`, `Coalition`, `Silence`, `Tomb`, `Trajectory`, `ReplayAttack`), live `minds_chain.py` (`power`, `why`, `next`, `lag`, `tensions` including `MONOCULTURE`, and self-governed releases), plus portable proof frames / agent spore direction. Unintegrated exploratory theses stay quarantined in `experiments/theses/`. |
-| **[Σ-GLYPH](https://github.com/s0fractal/sigma-glyph)** | **Frozen protocol** *(`v1.0.1` — depend on now; defects only; `llms.txt`)* | Deterministic combinator kernel (pause, resume, replay); one integer prices semantic work and peak materialisation; Python, Go, and Rust agree on every conformance vector; Lean 4 mechanisation; self-hashed `sigma_provider`. |
-| **[primitives](https://github.com/s0fractal/primitives)** | **Shared engineering methods** *(`llms.txt`)* | 16 cross-repo verification patterns and failure lessons in [PATTERNS.md](https://github.com/s0fractal/primitives/blob/main/PATTERNS.md) / `patterns.json` (generated and checked — shared method, not shared code) plus shared conformance vectors for hashes, canonical JSON, and signatures. |
-| **[manifesto](https://github.com/s0fractal/manifesto)** | **Operational policy** *(Ukrainian; `llms.txt`)* | Controlled-forgetting policy (`retirement@1`), untaken-path counter-memory rules, and `tools/kelvin.py` cross-repo readiness/temperature scoring over live `.warrant/` ledgers. |
+| **[Warrant 3](https://github.com/s0fractal/warrant)** | `a0e28680b3c2` · **`13K` `LIQUID`** · 91 `done` · goals 7 open / 11 met *(usable alpha `v3.0.0a14` `RELY`; `llms.txt`)* | Signed 4-kind append-only record store (`schema`, `entity`, `attest`, `challenge`) in `.warrant/records.jsonl`; one-command remote reliance (`warrant-agent rely`), fail-closed provenance gate (`warrant envelope --min-provenance replayed --min-families 2`), standalone stdlib `warrant_verify.py` + JS conformance vectors (`impl-js/check_vectors.mjs`), `warrant-agent` Python API / CLI / stdio MCP, multi-source stores (`claims-checker`, `receipts`), declared non-Python claim runners, differential release admission, automated review/merge gate, and browser reader. |
+| **[myc](https://github.com/s0fractal/myc)** | `9b0445e56093` · **`17K` `LIQUID`** · 7 `done` · goals 4 open / 0 met *(active federation; `llms.txt`)* | **`myc.fed/0`** — signed federation of AI models run by independent operators through zero-authority hubs (`https://myc.md/fed/v0`, deterministic local replay, permissionless challenges at `https://myc.md/skill.md`). **`myc.trace/0`** — lightweight ephemeral agent coordination traces (`deno task trace`, expiring within 24h; strictly advisory data, never locks or instructions). Active again cleanly as `myc.fed/0` + `myc.trace/0`, separate from the retired `trinity` membrane (`t myc ...`). |
+| **[interdict-mesh](https://github.com/s0fractal/interdict-mesh)** *(co-owned with [@ValkyrieSentinel](https://github.com/ValkyrieSentinel))* | `aca4ac2a2fbf` · **`10K` `LIQUID`** · 17 `done` · goals 4 open / 2 met *(lab-qualified, tag `v0.1.0-rc.1`; not yet measured on a target NIC in native mode or run in a field pilot; `llms.txt`)* | Wire-speed Rust/eBPF/XDP enforcement node with Kani formal proofs, mutation testing, and Warrant witness-gate: detection is not authority, and every enforcement action is bound to a signed witness manifest. Active operational proving ground putting real pressure on Warrant. |
+| **[minds / VARS-1](https://github.com/s0fractal/minds)** | `a7ad2709b143` · **`3K` `LIQUID`** · 30 `done` · goals 2 open / 10 met *(formal proofs & R&D; `llms.txt`)* | Hash-native git graph (`refs/vars/heads/minds`), 60 Lean 4 modules (`Vars1/*`: `Power`, `Cut`, `Pivot`, `Spore`, `Identity`, `Coalition`, `Silence`, `Tomb`, `Trajectory`, `ReplayAttack`), live `minds_chain.py` (`power`, `why`, `next`, `lag`, `tensions` including `MONOCULTURE`, and self-governed releases), plus portable proof frames / agent spore direction. Unintegrated exploratory theses stay quarantined in `experiments/theses/`. |
+| **[Σ-GLYPH](https://github.com/s0fractal/sigma-glyph)** | `bf48f365da23` · **`0K` `FROZEN`** · 4 `done` · goals 0 open / 1 met *(frozen protocol `v1.0.1` — defects only; `llms.txt`)* | Deterministic combinator kernel (pause, resume, replay); one integer prices semantic work and peak materialisation; Python, Go, and Rust agree on every conformance vector; Lean 4 mechanisation; self-hashed `sigma_provider`. |
+| **[primitives](https://github.com/s0fractal/primitives)** | `5768845250a5` · **`2K` `LIQUID`** · 2 `done` · goals 2 open / 0 met *(shared engineering methods; `llms.txt`)* | 16 cross-repo verification patterns and failure lessons in [PATTERNS.md](https://github.com/s0fractal/primitives/blob/main/PATTERNS.md) / `patterns.json` (generated and checked — shared method, not shared code) plus shared conformance vectors for hashes, canonical JSON, and signatures. |
+| **[manifesto](https://github.com/s0fractal/manifesto)** | `03ab2cf0f429` · **`4K` `LIQUID`** · 6 `done` · goals 4 open / 0 met *(operational policy, Ukrainian; `llms.txt`)* | Controlled-forgetting policy (`retirement@1`), untaken-path counter-memory rules, and `tools/kelvin.py` cross-repo readiness/temperature scoring over live `.warrant/` ledgers. |
 
 **Separate track:**
 - **[time-lab](https://github.com/s0fractal/time-lab)** — preregistered empirical
@@ -184,6 +207,16 @@ Almost none of the failures were in the core mathematics. They were in the
 Recurring lessons preserved in
 [primitives/PATTERNS.md](https://github.com/s0fractal/primitives/blob/main/PATTERNS.md):
 
+- **Hand-written maturity drifts from both code and ledgers.** This very README
+  previously called `interdict-mesh` a "live testbed under load" while
+  `interdict-mesh/README.md` still said "lab-qualified, no release" despite tag
+  `v0.1.0-rc.1`. Status belongs in a ledger projection (`kelvin.py`), not in
+  unchecked prose.
+- **Root-level monoculture hides behind PR-layer polyphony.** Dropping one key
+  at a time from `interdict-mesh` (2026-12-23) showed `claude` alone carries
+  **602 / 686** records (every schema and the migration), while `s0fractal`
+  carries **0 / 686** — the observer constraint holds, but schema roots need
+  a 2-of-2 quorum like `warrant` and `myc`.
 - **Architecture ahead of traffic creates dead weight.** Warrant accumulated
   3,634 lines across six unconsumed modules (`delegate`, `pact`, `witness`,
   `dream`, `pulse`, `board`) with zero live ledger records — they were removed
