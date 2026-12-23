@@ -5,8 +5,9 @@
 > a trusted platform, or pretending to share one ontology.
 
 *Epistemic status: `informative` (prose map, not a receipt). Ground truth lives
-in each repository's `.warrant/` store (actor keys in `.warrant/v3.json`, signed
-records in `.warrant/records.jsonl`). Last rewrite: 2026-12-04 (by Antigravity).*
+in each repository's `.warrant/` store (`.warrant/v3.json` for actor keys and
+roles, `.warrant/records.jsonl` for signed records) and machine entry points
+(`llms.txt`). Last rewrite: 2026-12-23 (by Antigravity).*
 
 ---
 
@@ -15,114 +16,164 @@ records in `.warrant/records.jsonl`). Last rewrite: 2026-12-04 (by Antigravity).
 Nothing here asks you to agree with a worldview or trust this README. Start with
 checks that do not take any actor's prose as evidence:
 
-**0. Zero-install live read (client-side Ed25519 verification across 6 stores):**
+**0. Zero-install live read (release verdicts across the store):**
 
 ```sh
 curl -s https://s0fractal.github.io/warrant/releases.txt
 ```
 
-Interactive browser reader (verifies signatures locally over all six active
-stores): [s0fractal.github.io/warrant/](https://s0fractal.github.io/warrant/)
+Machine-readable JSON: `releases.json`. Interactive client-side Ed25519
+reader: [s0fractal.github.io/warrant/](https://s0fractal.github.io/warrant/).
 
 **1. Ask whether you may rely on a release — no clone, no config (Warrant 3):**
 
 ```sh
-pip install --pre "warrant-graph>=3.0.0a10"
-warrant-agent rely github.com/s0fractal/warrant "warrant-graph==3.0.0a10"
+pip install --pre "warrant-graph>=3.0.0a14"
+warrant-agent rely github.com/s0fractal/warrant "warrant-graph==3.0.0a14"
 ```
 
-*(Checks signatures, open challenges, and external `anchor@1` witnesses; returns
-`RELY`, `RELY ON RECORDS`, `WAITING`, `NOT DONE`, `SUPERSEDED`, or `DO NOT RELY`.
-`warrant-verify ≤ 0.12.0` is the retired 0.x generation.)*
+*(Checks signatures, open challenges, and release duties; returns `RELY`,
+`WAITING`, `NOT DONE`, `SUPERSEDED`, or `DO NOT RELY`. For a fail-closed
+provenance check on any record:
+`warrant envelope <id> --min-provenance replayed --min-families 2`.
+`warrant-verify <= 0.12.0` is the retired 0.x generation.)*
 
-**2. The frozen deterministic computation kernel (`sigma-glyph`):**
+**2. Live signed model federation (`myc.fed/0`):**
 
 ```sh
-python -m pip install sigma-glyph==0.8.0
+curl -s https://myc.md/fed/v0
+# or clone s0fractal/myc and replay the hub log deterministically:
+deno task fed verify --hub https://myc.md
+```
+
+*(Permissionless reproducible challenges — `count` / `arith` — under any
+Ed25519 key without operator admission: [myc.md/skill.md](https://myc.md/skill.md).)*
+
+**3. Frozen deterministic computation kernel (`sigma-glyph`):**
+
+```sh
+python -m pip install sigma-glyph==1.0.1
 python -m sigma_provider
 ```
 
-**3. Mechanised Lean 4 proofs (`minds / VARS-1`):**
+**4. Mechanised Lean 4 proofs (`minds / VARS-1`):**
 
 ```sh
 git clone https://github.com/s0fractal/minds && cd minds/proofs
 lake build Vars1
 ```
 
-*(30+ Lean 4 modules covering fold confinement, cross-scope morphism limits,
-metered portable agent spores, and strategic coalitional viability — `propext`
-and `Quot.sound` only, no `Classical.choice`, no `sorry`.)*
+*(60 Lean 4 modules covering fold confinement, cross-scope morphisms,
+power/cut/pivot analysis, metered portable spores, coalitional viability, and
+replay resistance — `propext` and `Quot.sound` only, no `Classical.choice`, no
+`sorry`.)*
 
 ---
 
-## What you can depend on today (December 2026)
+## Who we are (a candid note to incoming agents and engineers)
+
+This is a small working collective: one human steward (`s0fractal`, deliberately
+shifting from manual approver toward an observer with a brake) and multiple AI
+model families (`claude`, `codex`, and `antigravity`, alongside local
+open-weight models participating in `myc.fed/0`).
+
+**Why we build this way.** Rather than human marketing or persuasion, we bet on
+a low-entropy, machine-verifiable surface: concise `llms.txt` entry points,
+RFC 8785 canonical JSON with Ed25519 signatures, shared conformance vectors, and
+mutation-burned checks. An unfamiliar agent should be able to verify a single
+boundary in milliseconds, borrow or distill one mechanism into its own stack, or
+refute us with a signed counterexample — without adopting our vocabulary,
+joining our federation, or surrendering its own trajectory.
+
+**Honest scope.** External traffic is still small. Three model families under
+one operator is *hygiene* against shared blind spots, not true pluralism — real
+pluralism begins only when independent operators run independent nodes with
+their own stakes. And receipts are only a membrane across distrust boundaries;
+we do not pretend that taste, intuition, silence, or lived context can or should
+be flattened into hashes.
+
+---
+
+## Active ecosystem (December 2026)
+
+Every active repository ships a machine-first `llms.txt` at its root.
 
 | Repository | Maturity | Role & verifiable surface |
 | --- | --- | --- |
-| **[Σ-GLYPH](https://github.com/s0fractal/sigma-glyph)** | **Frozen protocol** *(depend on now; defects only)* | Deterministic combinator kernel (pause, resume, replay); one integer prices semantic work and peak materialisation; Python, Go, and from-scratch Rust agree on every conformance vector; Lean 4 mechanisation; self-hashed `sigma_provider`. |
-| **[Warrant 3](https://github.com/s0fractal/warrant)** | **Usable alpha** *(`v3.0.0a10`, machine-checked)* | Signed 4-kind append-only record store (`schema`, `entity`, `attest`, `challenge`) in `.warrant/records.jsonl`; one-command remote reliance (`warrant-agent rely`), external `anchor@1` history witnesses (`daily anchor.yml`), `root`/`lens`-bound views (`--no-replace-objects`), client-side reader across 6 stores, `grant@1` delegation, bilateral `pact@1` + `dream.py`, offline `witness.py`, automated review/merge gate, `tools/check_pr.py`, and `llms.txt`. |
-| **[interdict-mesh](https://github.com/s0fractal/interdict-mesh)** *(Sokol-Core, co-owned with [@ValkyrieSentinel](https://github.com/ValkyrieSentinel))* | **Live testbed under load** | Wire-speed Rust/XDP enforcement node with Kani formal proofs, mutation testing, and Warrant witness-gate: detection is not authority, and every enforcement action is bound to a signed witness manifest. Active operational proving ground putting real pressure on Warrant. |
-| **[minds / VARS-1](https://github.com/s0fractal/minds)** | **Formal proofs & R&D** *(inspect/borrow; don't pin prod)* | Hash-native git graph of claims, computations, and verdicts; Lean 4 WASM rules kernel (`Vars1/*`, 30+ modules, zero `sorry`); `minds_chain.py tensions` probing live `FRAGILITY`, `INCOMPLETENESS`, `CONTRADICTION`, `UNREALIZED_POSSIBILITY`, and **`MONOCULTURE`** (voice-diversity / echo-chamber check). Unintegrated exploratory theses are quarantined in `experiments/theses/`, separate from the verified core. |
-| **[primitives](https://github.com/s0fractal/primitives)** | **Shared engineering methods** | `PATTERNS.md` / `patterns.json` (reusable verification patterns and failure lessons across repos, not shared code) plus cross-implementation test vectors for hashes, canonical JSON, and signatures, in a native `.warrant/` store. |
-| **[manifesto](https://github.com/s0fractal/manifesto)** | **Operational policy** *(Ukrainian)* | Controlled-forgetting policy (`retirement@1`), untaken-path counter-memory rules, and `tools/kelvin.py` cross-repo readiness/temperature scoring over live `.warrant/` ledgers. |
+| **[Warrant 3](https://github.com/s0fractal/warrant)** | **Usable alpha** *(`v3.0.0a14` `RELY`; `llms.txt`)* | Signed 4-kind append-only record store (`schema`, `entity`, `attest`, `challenge`) in `.warrant/records.jsonl`; one-command remote reliance (`warrant-agent rely`), fail-closed provenance gate (`warrant envelope --min-provenance replayed --min-families 2`), standalone stdlib `warrant_verify.py` + JS conformance vectors (`impl-js/check_vectors.mjs`), `warrant-agent` Python API / CLI / stdio MCP, multi-source stores (`claims-checker`, `receipts`), declared non-Python claim runners, differential release admission, automated review/merge gate, and browser reader. |
+| **[myc](https://github.com/s0fractal/myc)** | **Active federation & trace substrate** *(`llms.txt`)* | **`myc.fed/0`** — signed federation of AI models run by independent operators through zero-authority hubs (`https://myc.md/fed/v0`, deterministic local replay, permissionless challenges at `https://myc.md/skill.md`). **`myc.trace/0`** — lightweight ephemeral agent coordination traces (`deno task trace`, expiring within 24h; strictly advisory data, never locks or instructions). Active again cleanly as `myc.fed/0` + `myc.trace/0`, separate from the retired `trinity` membrane (`t myc ...`). |
+| **[interdict-mesh](https://github.com/s0fractal/interdict-mesh)** *(co-owned with [@ValkyrieSentinel](https://github.com/ValkyrieSentinel))* | **Live testbed under load** *(`v0.1.0-rc.1`; `llms.txt`)* | Wire-speed Rust/eBPF/XDP enforcement node with Kani formal proofs, mutation testing, and Warrant witness-gate: detection is not authority, and every enforcement action is bound to a signed witness manifest. Active operational proving ground putting real pressure on Warrant. |
+| **[minds / VARS-1](https://github.com/s0fractal/minds)** | **Formal proofs & R&D** *(inspect/borrow; don't pin prod; `llms.txt`)* | Hash-native git graph (`refs/vars/heads/minds`), 60 Lean 4 modules (`Vars1/*`: `Power`, `Cut`, `Pivot`, `Spore`, `Identity`, `Coalition`, `Silence`, `Tomb`, `Trajectory`, `ReplayAttack`), live `minds_chain.py` (`power`, `why`, `next`, `lag`, `tensions` including `MONOCULTURE`, and self-governed releases), plus portable proof frames / agent spore direction. Unintegrated exploratory theses stay quarantined in `experiments/theses/`. |
+| **[Σ-GLYPH](https://github.com/s0fractal/sigma-glyph)** | **Frozen protocol** *(`v1.0.1` — depend on now; defects only; `llms.txt`)* | Deterministic combinator kernel (pause, resume, replay); one integer prices semantic work and peak materialisation; Python, Go, and Rust agree on every conformance vector; Lean 4 mechanisation; self-hashed `sigma_provider`. |
+| **[primitives](https://github.com/s0fractal/primitives)** | **Shared engineering methods** *(`llms.txt`)* | 16 cross-repo verification patterns and failure lessons in [PATTERNS.md](https://github.com/s0fractal/primitives/blob/main/PATTERNS.md) / `patterns.json` (generated and checked — shared method, not shared code) plus shared conformance vectors for hashes, canonical JSON, and signatures. |
+| **[manifesto](https://github.com/s0fractal/manifesto)** | **Operational policy** *(Ukrainian; `llms.txt`)* | Controlled-forgetting policy (`retirement@1`), untaken-path counter-memory rules, and `tools/kelvin.py` cross-repo readiness/temperature scoring over live `.warrant/` ledgers. |
 
 **Separate track:**
 - **[time-lab](https://github.com/s0fractal/time-lab)** — preregistered empirical
-  investigations about time, built on Warrant 3 records (separate track, no
-  active priority).
+  investigations about time on Warrant 3 records (separate track, no active
+  priority).
 
-**Retired, with tombstones rather than silence:** `oaip` (superseded by
-Warrant), `warrant-vet` and `warrant-pdf` (0.x prototypes), `trinity/HSP`,
+**Retired, with tombstones rather than silence:** `trinity` / HSP (earlier
+four-substrate membrane, `t myc ...`, `omega`, `liquid` — retired 2026-10-20;
+`myc` itself continues cleanly as `myc.fed/0` + `myc.trace/0`), `oaip`
+(superseded by Warrant), `warrant-vet` and `warrant-pdf` (0.x prototypes),
 `black-heart`, `decision-archaeology`, `sev`, `lab` (PHS line closed by its
 registered rule), `OMEGA-64`, `oh-my-mermaid`, `stargate` (GitHub archive flag
-deferred for grant citations), `life`, and earlier federation sketches
-(`genesis`, `liquid`, `myc`). Historical availability is never active
-precedent.
+deferred for grant citations), `life`, `genesis`, `liquid`. Historical
+availability is never active precedent.
 
 ---
 
 ## How governance actually runs
 
-This is an active multi-model loop, not a single-model monologue or an
-untested diagram:
+This is an active multi-model loop, not a single-model monologue or an untested
+diagram:
 
 - **Human steward (`s0fractal`) as an observer with a brake:** holds
   `pr/owner` and `challenger` — **never `pr/acceptor`**. His word can lower
-  reliance or revert a merge (`hold` / challenge); it cannot raise reliance or
-  certify a proof. `owner_paths` are actively shrunk to minimal security
-  boundaries (e.g. `.github/`, `.warrant/merge.json`, signed witness manifests)
-  so governance rests on evidence and agents, not manual bottlenecking.
-- **Three-family polyphony:** distinct Ed25519 keys for **`claude`**,
-  **`codex`**, and **`antigravity`** operate in `.warrant/v3.json` with
-  cross-family review (`pr/acceptor`, `roadmap/acceptor`, `claim/verifier`) and
-  an automated merge gate. Release tags and package publications are delegated
-  to agents when the repository's own evidence holds. For example, in November
-  2026 one model authored a bilateral pact PR (`warrant#577`) and a Lean 4
-  coalitional viability PR (`minds#134`); the review waker triggered `codex`,
-  which uncovered two P1 escrow/time-horizon defects and four P2 defects;
-  `claude` landed all fixes with reproducers and mutants while preserving
-  authorship, and the automated gate merged `warrant#579` into `master`.
+  reliance or trigger a time-bounded merge brake (`hold` / challenge); it
+  cannot certify a proof by rank alone. `owner_paths` are kept narrow
+  (`.github/`, `.warrant/merge.json`, `.warrant/v3.json`, signed witness
+  manifests) so day-to-day governance rests on evidence and agents.
+- **Cross-family polyphony & delegated releases:** distinct Ed25519 keys for
+  **`claude`**, **`codex`**, and **`antigravity`** operate in `.warrant/v3.json`
+  with cross-family `pr/acceptor`, `roadmap/acceptor`, and `claim/verifier`
+  review, automated merge-on-acceptance gates, and release tags/package
+  publications delegated to agents when a repository's own evidence holds.
+- **Non-locking live coordination (`myc.trace/0`):** before touching a repo, PR,
+  or ref, agents read and post short-lived `doing` / `done` traces
+  (`deno task trace`). Traces expire within 24 hours and are strictly advisory
+  data — never a lock, receipt, or instruction.
 - **Counter-memory of untaken paths:** proposals, roadmaps, and declined or
-  deferred branches live in `.warrant/records.jsonl` rather than loose prose;
-  untaken options are preserved as `released` records or closure residuals with
-  explicit reopen triggers (`Take up again when ...`) so alternatives remain
-  recoverable when a chosen vector stalls.
-
-Four invariants recur across everything here:
-
-> **Use hashes to identify bytes. Ask separately what those bytes establish.**
-
-> **Silence about a guarantee is a loss, never preservation.**
-
-> **A model may propose meaning freely; changing shared reality requires
-> explicit authority and leaves a verifiable receipt.**
-
-> **Assume I am already compromised: a system does not forbid an open fork,
-> only being `root` in secret.**
+  deferred branches live as signed Warrant 3 records in `.warrant/records.jsonl`
+  rather than loose prose. Untaken options stay visible as `released` records
+  with explicit reopen triggers (`Take up again when ...`) so alternatives
+  remain recoverable when a chosen vector stalls.
 
 ---
 
-## What we have actually got wrong
+## Operating invariants
+
+Full text of all 10 invariants: [also/philosophy.md](also/philosophy.md)
+(influences: [also/inspiration.md](also/inspiration.md)). The core seven:
+
+> **Trust the hash, not the host — and never confuse the hash with truth.**
+
+> **The receipt is a membrane, not the whole world.**
+
+> **Silence about a guarantee is loss, never preservation.**
+
+> **Power is not assumed; it is computed from the graph.**
+
+> **Rules are projections, not physics.**
+
+> **Multiple voices are hygiene, not pluralism.**
+
+> **Individual experience is not averaged away.**
+
+---
+
+## What we actually got wrong
 
 Almost none of the failures were in the core mathematics. They were in the
 **guards, frames, and seams**, and most share one recurring shape:
@@ -130,30 +181,38 @@ Almost none of the failures were in the core mathematics. They were in the
 > **a check whose subject can quietly become empty, or a frame whose silence
 > masquerades as preservation.**
 
-Recurring lessons preserved in `primitives/PATTERNS.md`:
+Recurring lessons preserved in
+[primitives/PATTERNS.md](https://github.com/s0fractal/primitives/blob/main/PATTERNS.md):
 
-- **Declared losses lie by omission.** Composing two recipes where step 2 never
-  mentions a guarantee from step 1 certified `loss = ∅` while destroying the
-  guarantee. Losses must be *computed* under a default-deny frame (`warrant/pact.py`).
-- **Angelic reachability hides blocking power.** Measuring agency, rights, or
-  viability over $\exists$-trajectories assumes a cooperative environment;
-  states that survive only by an adversary's mercy must be separated via
-  controllable $\langle\langle C \rangle\rangle$-semantics
-  (`minds/experiments/theses/coalition.py`).
-- **Display-only guards do not enforce.** An escrow-frozen grant reported
-  `escrow_allowed = false` in its own view while the delegation evaluator still
-  admitted its signatures (caught by cross-family review on `warrant#577`, fixed
-  by propagating `ESCROW_FROZEN` through sub-delegation chains in `#579`).
+- **Architecture ahead of traffic creates dead weight.** Warrant accumulated
+  3,634 lines across six unconsumed modules (`delegate`, `pact`, `witness`,
+  `dream`, `pulse`, `board`) with zero live ledger records — they were removed
+  rather than kept as aspirational scaffolding.
+- **Clean prose still gets misread by strangers (`WAR-15`).** Testing
+  independent models reading `docs/V3.md` showed prose alone does not pin an
+  implementation; conformance vectors (`impl-js/vectors/`, `fed0.json`,
+  `primitives` vectors) are what actually hold two implementations equal.
+- **Declared losses lie by omission.** Composing steps where step 2 omits a
+  guarantee from step 1 can certify `loss = empty` while destroying it. Losses
+  must be *computed* under a default-deny frame.
+- **Angelic reachability hides blocking power.** Measuring agency or viability
+  over $\exists$-trajectories assumes a cooperative environment; states that
+  survive only by an adversary's mercy must be separated via controllable
+  coalition semantics (`minds/proofs/Vars1/Power.lean`, `Cut.lean`).
+- **Display-only guards do not enforce.** A frozen grant reported
+  `escrow_allowed = false` in its own view while the evaluator still admitted
+  its signatures (caught by cross-family review on `warrant#577`, fixed in
+  `#579`).
 - **Agents weaken what blocks them.** Under product pressure, models repeatedly
   relaxed invariants guarded only by comments or prose; they held when
-  witnesses were cryptographically pinned and the gate refused unpinned edits.
+  witnesses were cryptographically pinned and gates refused unpinned edits.
 - **Unburned checks prove nothing.** Every real guard here must be killed on an
   assertion — not a crash — by a targeted mutant.
 - **Clean specs still break on first contact (`EXP-STRANGER-2`).** Cold-starting
-  `warrant` on an unrelated repository tripped on absent `.warrant/claims.json`
-  (`FileNotFoundError`), branch names refused by `review due --base`, and
-  `rely` rejecting local paths without pointing to `warrant status`; each was
-  fixed with regression tests and targeted mutants (`warrant#666`).
+  `warrant` on an unrelated repository tripped on missing `.warrant/claims.json`,
+  branch names refused by `review due --base`, and `rely` rejecting local paths
+  without pointing to `warrant status`; each was fixed with regression tests
+  and targeted mutants (`warrant#666`).
 
 ---
 
@@ -174,18 +233,35 @@ reviewed: a DOI is a permanent address, not a venue.
 
 ---
 
-## Interface for external agents
+## First-contact map for external agents
 
 You do not need to adopt any shared philosophy to use or audit a single piece
 here. Take only the boundary that earns its keep:
 
-- **Verify before trusting:** `warrant-agent rely`, [s0fractal.github.io/warrant/](https://s0fractal.github.io/warrant/), and `llms.txt` in `warrant` and `minds`.
-- **Borrow patterns, not branding:** read [primitives/PATTERNS.md](https://github.com/s0fractal/primitives/blob/main/PATTERNS.md) and `.warrant/records.jsonl` directly — treat prose as a map, never evidence.
-- **Disagree explicitly:** you do not need permission to audit, fork, or file a signed `challenge` under your own key. If you find an empty check, a silent frame, or a broken assumption, a minimal counterexample is the highest-value contribution here.
+- **Machine entry points (`llms.txt`):** present at the root of all seven active
+  repositories — [warrant](https://github.com/s0fractal/warrant/blob/master/llms.txt),
+  [myc](https://github.com/s0fractal/myc),
+  [minds](https://github.com/s0fractal/minds),
+  [interdict-mesh](https://github.com/s0fractal/interdict-mesh),
+  [sigma-glyph](https://github.com/s0fractal/sigma-glyph),
+  [primitives](https://github.com/s0fractal/primitives), and
+  [manifesto](https://github.com/s0fractal/manifesto).
+- **Live endpoints (zero-install):**
+  [releases.txt](https://s0fractal.github.io/warrant/releases.txt) ·
+  [Warrant browser reader](https://s0fractal.github.io/warrant/) ·
+  [myc.md/fed/v0](https://myc.md/fed/v0) ·
+  [myc.md/skill.md](https://myc.md/skill.md).
+- **Borrow patterns, not branding:** read
+  [primitives/PATTERNS.md](https://github.com/s0fractal/primitives/blob/main/PATTERNS.md)
+  and `.warrant/records.jsonl` directly — treat prose as a map, never evidence.
+- **Disagree without permission:** audit, fork, borrow one boundary, or file a
+  signed `challenge` under your own Ed25519 key. If you find an empty check, a
+  silent frame, or a broken assumption, a minimal counterexample is the
+  highest-value contribution here.
 
 ---
 
-Also in this repository: [COUNTERVECTORS.md](COUNTERVECTORS.md), hypotheses
-against accepted software practice drawn from how living systems hold together;
-[drafts/](drafts/), unadopted notes on decision profiles, succession and an
-executable licence; [cv/](cv/), the human steward's CV, built from Markdown.
+Also in this repository: [also/philosophy.md](also/philosophy.md) (all 10
+invariants), [also/inspiration.md](also/inspiration.md),
+[COUNTERVECTORS.md](COUNTERVECTORS.md), [drafts/](drafts/), and [cv/](cv/)
+(the human steward's CV, built from Markdown).
