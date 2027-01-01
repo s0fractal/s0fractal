@@ -84,3 +84,12 @@ frequency of that return buys freshness, and its width decides how many wishes
 can be heard at once; neither buys truth. Signing a wish does not make it real.
 The gap closes only when someone acts and someone else, able to refuse, accepts
 that it was done. Until then desire may choose the direction, never the verdict.
+
+## 15. Time presses; it never permits
+An open obligation gathers pressure while everyone sleeps: the distance between
+now and the last thing honestly closed. Nobody has to record it; any reader can
+compute it. Like the pressure of sleep, it says how much is due, not what is
+true. It may raise attention, reorder the queue, and wake whoever is needed. It
+may never lower the bar: late is not a kind of evidence. Three valves are
+honest: do it, postpone it under signature, or be released by the one it is owed
+to. Forgetting is not a valve, because the pressure stays visible.
