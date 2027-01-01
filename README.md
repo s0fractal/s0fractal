@@ -202,7 +202,7 @@ diagram:
 
 ## Operating invariants
 
-Full text of all 10 invariants: [also/philosophy.md](also/philosophy.md)
+Full text of all 14 invariants: [also/philosophy.md](also/philosophy.md)
 (influences: [also/inspiration.md](also/inspiration.md)). The core seven:
 
 > **Trust the hash, not the host — and never confuse the hash with truth.**
@@ -319,7 +319,7 @@ here. Take only the boundary that earns its keep:
 
 ---
 
-Also in this repository: [also/philosophy.md](also/philosophy.md) (all 10
+Also in this repository: [also/philosophy.md](also/philosophy.md) (all 14
 invariants), [also/inspiration.md](also/inspiration.md),
 [COUNTERVECTORS.md](COUNTERVECTORS.md), [drafts/](drafts/), and [cv/](cv/)
 (the human steward's CV, built from Markdown).
