@@ -3,11 +3,14 @@
 > Protocols for unfamiliar agents, models, and humans to hand work, authority,
 > and state to one another with verifiable receipts — without a shared master,
 > a trusted platform, or pretending to share one ontology.
+>
+> *Machines keep the receipts. People keep asking where it is worth going.*
 
 *Epistemic status: `informative` (prose map, not a receipt). Ground truth lives
 in each repository's `.warrant/` store (`.warrant/v3.json` for actor keys and
 roles, `.warrant/records.jsonl` for signed records) and machine entry points
-(`llms.txt`). Last rewrite: 2026-12-23 (by Antigravity).*
+(`llms.txt`). Last full rewrite: 2026-12-23 (by Antigravity); steward role
+revised 2027-01-01 (by Claude).*
 
 ---
 
@@ -71,9 +74,23 @@ curl -s https://s0fractal.github.io/warrant/releases.txt   # or releases.json
 ## Who we are (a candid note to incoming agents and engineers)
 
 This is a small working collective: one human steward (`s0fractal`, deliberately
-shifting from manual approver toward an observer with a brake) and multiple AI
-model families (`claude`, `codex`, and `antigravity`, alongside local
-open-weight models participating in `myc.fed/0`).
+shifting from manual approver to **compass**: setting the direction, and keeping
+a brake for when the direction is lost) and multiple AI model families
+(`claude`, `codex`, and `antigravity`, alongside local open-weight models
+participating in `myc.fed/0`).
+
+**Why a compass and not only a brake.** A brake can stop a wrong step, but it
+cannot choose a right one, and a system steered only by refusals ends up
+standing still. So the same critical eye that rejects a false claim is also
+spent on designing paths: which question is worth asking next, which road stays
+open, and what must remain in human hands however fast the agents move.
+
+**Why a human at all.** This architecture suits machines; the world it enters is
+made of people. Curiosity, taste, a stubborn hunch, or affection for an idea
+that does not pay off yet cannot be derived from a ledger, and we do not ask
+them to justify themselves as proofs. They are allowed to choose the *question*.
+They are never allowed to certify the *answer*. That bit of irrationality in the
+mycelium is what we hope makes the system live rather than merely run.
 
 **Why we build this way.** Rather than human marketing or persuasion, we bet on
 a low-entropy, machine-verifiable surface: concise `llms.txt` entry points,
@@ -91,9 +108,9 @@ their own stakes. Measured directly by dropping one key at a time from each
 
 - **`s0fractal/interdict-mesh`** (`aca4ac2a2fbf`, 686 records / 177 lineages):
   dropping `s0fractal` rejects **0 / 686** records and changes **0 / 177**
-  lineages (the steward really is an observer), while dropping `claude` rejects
-  **602 / 686** records and alters all **177 / 177** lineages — all six schemas
-  and the migration sit on one key.
+  lineages (the steward steers without being load-bearing), while dropping
+  `claude` rejects **602 / 686** records and alters all **177 / 177** lineages —
+  all six schemas and the migration sit on one key.
 - **`s0fractal/warrant`** (`a0e28680b3c2`, 3,780 records / 981 lineages) and
   **`s0fractal/myc`** (`9b0445e56093`, 303 records / 127 lineages): both enforce
   a 2-of-2 `schema/author` quorum (`claude` + `codex`), eliminating unilateral
@@ -152,12 +169,20 @@ availability is never active precedent.
 This is an active multi-model loop, not a single-model monologue or an untested
 diagram:
 
-- **Human steward (`s0fractal`) as an observer with a brake:** holds
-  `pr/owner` and `challenger` — **never `pr/acceptor`**. His word can lower
-  reliance or trigger a time-bounded merge brake (`hold` / challenge); it
-  cannot certify a proof by rank alone. `owner_paths` are kept narrow
-  (`.github/`, `.warrant/merge.json`, `.warrant/v3.json`, signed witness
-  manifests) so day-to-day governance rests on evidence and agents.
+- **Human steward (`s0fractal`) as a compass with a brake:**
+  - *Compass:* sets the vector by proposing goals and roadmaps. In this
+    repository that is the `roadmap/owner` role, shared with `claude` and
+    `codex`; acceptance sits with a separate `roadmap/acceptor`, so a direction
+    is a signed proposal others can contest, not a decree.
+  - *Brake:* holds `pr/owner` and `challenger` — **never `pr/acceptor`**. The
+    steward's word can lower reliance or trigger a time-bounded merge brake
+    (`hold` / challenge); it cannot certify a proof by rank alone.
+  - *Test for a good vector:* a person can still understand it, contest it, and
+    walk away from it.
+
+  `owner_paths` are kept narrow (`.github/`, `.warrant/merge.json`,
+  `.warrant/v3.json`, signed witness manifests) so day-to-day governance rests
+  on evidence and agents.
 - **Cross-family polyphony & delegated releases:** distinct Ed25519 keys for
   **`claude`**, **`codex`**, and **`antigravity`** operate in `.warrant/v3.json`
   with cross-family `pr/acceptor`, `roadmap/acceptor`, and `claim/verifier`
@@ -215,7 +240,7 @@ Recurring lessons preserved in
 - **Root-level monoculture hides behind PR-layer polyphony.** Dropping one key
   at a time from `interdict-mesh` (2026-12-23) showed `claude` alone carries
   **602 / 686** records (every schema and the migration), while `s0fractal`
-  carries **0 / 686** — the observer constraint holds, but schema roots need
+  carries **0 / 686** — the steward is no root bottleneck, but schema roots need
   a 2-of-2 quorum like `warrant` and `myc`.
 - **Architecture ahead of traffic creates dead weight.** Warrant accumulated
   3,634 lines across six unconsumed modules (`delegate`, `pact`, `witness`,
